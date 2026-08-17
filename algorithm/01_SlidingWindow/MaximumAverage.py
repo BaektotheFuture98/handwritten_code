@@ -1,9 +1,12 @@
+# 길이가 정확히 K인 연속 부분 배열 중 평균이 가장 큰 값을 찾는 문제
 # 시간 초과
 class Solution:
     def findMaxAverage(self, nums: List[int], k: int) -> float:
         max_nums = sum(nums[:k])
         nums_len = len(nums)-k+1
+        
         for i in range(0,nums_len): 
+            # i부터 i+k까지의 합을 루프마다 계산
             sum_i = sum(nums[i:i+k])
             if max_nums < sum_i : 
                 max_nums = sum_i
